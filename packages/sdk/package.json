@@ -1,0 +1,13 @@
+{
+  "name": "@inferlog/sdk",
+  "version": "0.1.0",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@inferlog/shared": "*",
+    "@inferlog/providers": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "inferlog",
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "predev": "prisma generate --schema=./prisma/schema.prisma",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "db:push": "prisma db push --schema=./prisma/schema.prisma",
+    "db:migrate": "prisma migrate deploy --schema=./prisma/schema.prisma",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:setup": "npm run db:push && npm run db:seed",
+    "env:setup": "cp -n apps/backend/.env.example apps/backend/.env; cp -n apps/worker/.env.example apps/worker/.env; echo 'Env files ready — fill in API keys in apps/backend/.env'"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "prisma": "6",
+    "tsx": "^4.19.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2",
+    "prettier": "^3.4.2",
+    "eslint": "^9.17.0"
+  },
+  "dependencies": {
+    "@prisma/client": "6"
+  }
+}

@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Conversation {
+  id        String    @id @default(uuid())
+  title     String    @default("New conversation")
+  provider  String
+  model     String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+  logs      InferenceLog[]
+
+  @@index([createdAt])
+  @@index([provider])
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  role           String       // "user" | "assistant"
+  content        String
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+model InferenceLog {
+  id             String       @id @default(uuid())
+  requestId      String       @unique
+  sessionId      String
+  conversationId String?
+  provider       String
+  model          String
+  latencyMs      Int?
+  ttftMs         Int?
+  inputTokens    Int?
+  outputTokens   Int?
+  totalTokens    Int?
+  status         String       // "success" | "error" | "cancelled"
+  errorMessage   String?
+  retryCount     Int          @default(0)
+  streamEnabled  Boolean      @default(false)
+  inputPreview   String?      // PII-redacted
+  outputPreview  String?      // PII-redacted
+  piiRedacted    Boolean      @default(false)
+  startedAt      DateTime
+  completedAt    DateTime?
+  createdAt      DateTime     @default(now())
+  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+
+  @@index([provider])
+  @@index([model])
+  @@index([status])
+  @@index([createdAt])
+  @@index([sessionId])
+  @@index([conversationId])
+}
+
+model ProviderMetrics {
+  id              String   @id @default(uuid())
+  provider        String
+  model           String
+  date            DateTime // truncated to hour for bucketing
+  totalRequests   Int      @default(0)
+  successCount    Int      @default(0)
+  errorCount      Int      @default(0)
+  totalLatencyMs  BigInt   @default(0)
+  totalTokens     BigInt   @default(0)
+  avgLatencyMs    Float?
+  errorRate       Float?
+  updatedAt       DateTime @updatedAt
+
+  @@unique([provider, model, date])
+  @@index([date])
+  @@index([provider, date])
+}
