@@ -2,6 +2,9 @@
 
 A production-grade, multi-provider LLM chatbot with end-to-end inference logging, an event-driven ingestion pipeline, and a real-time metrics dashboard.
 
+<img width="1435" height="854" alt="Screenshot 2026-05-23 at 9 58 33 PM" src="https://github.com/user-attachments/assets/9f7bfacf-bf1a-4838-841f-05a390d5f206" />
+
+
 ```
 docker compose up --build
 ```
@@ -250,3 +253,5 @@ Query params: `provider`, `from` (ISO), `to` (ISO)
 8. **More PII patterns** — SSN, IP addresses, passport numbers; configurable allow-list
 9. **Conversation search** — full-text search over message content (pg `tsvector`)
 10. **Export** — CSV/JSON download of logs for offline analysis
+
+
